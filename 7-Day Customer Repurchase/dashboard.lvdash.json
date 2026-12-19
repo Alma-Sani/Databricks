@@ -1,0 +1,380 @@
+{
+  "datasets": [
+    {
+      "name": "8d96cb96",
+      "displayName": "Customer Purchase Sequence Overview Dataset",
+      "queryLines": [
+        "WITH valid_transactions AS (\r\n",
+        "    SELECT\r\n",
+        "        customerID,\r\n",
+        "        transactionID,\r\n",
+        "        dateTime\r\n",
+        "    FROM samples.bakehouse.sales_transactions\r\n",
+        "    WHERE customerID IS NOT NULL AND transactionID IS NOT NULL AND dateTime IS NOT NULL\r\n",
+        "),\r\n",
+        "latest_observation_end AS (\r\n",
+        "    SELECT MAX(dateTime) AS observation_end\r\n",
+        "    FROM valid_transactions\r\n",
+        "),\r\n",
+        "purchase_ranks AS (\r\n",
+        "    SELECT\r\n",
+        "        customerID,\r\n",
+        "        dateTime,\r\n",
+        "        transactionID,\r\n",
+        "        ROW_NUMBER() OVER (PARTITION BY customerID ORDER BY dateTime ASC, transactionID ASC) AS rn\r\n",
+        "    FROM valid_transactions\r\n",
+        "),\r\n",
+        "purchases AS (\r\n",
+        "    SELECT\r\n",
+        "        pr.customerID,\r\n",
+        "        MIN(CASE WHEN pr.rn = 1 THEN pr.dateTime END) AS first_purchase,\r\n",
+        "        MIN(CASE WHEN pr.rn = 2 THEN pr.dateTime END) AS second_purchase,\r\n",
+        "        MIN(CASE WHEN pr.rn = 2 THEN pr.transactionID END) AS second_transactionID,\r\n",
+        "        MIN(CASE WHEN pr.rn = 1 THEN pr.transactionID END) AS first_transactionID\r\n",
+        "    FROM purchase_ranks pr\r\n",
+        "    GROUP BY pr.customerID\r\n",
+        "),\r\n",
+        "purchases_with_deadline AS (\r\n",
+        "    SELECT\r\n",
+        "        p.customerID,\r\n",
+        "        p.first_purchase,\r\n",
+        "        p.second_purchase,\r\n",
+        "        DATEADD(day, 7, p.first_purchase) AS seven_day_deadline,\r\n",
+        "        lo.observation_end\r\n",
+        "    FROM purchases p\r\n",
+        "    CROSS JOIN latest_observation_end lo\r\n",
+        "),\r\n",
+        "eligible_customers AS (\r\n",
+        "    SELECT\r\n",
+        "        customerID,\r\n",
+        "        first_purchase,\r\n",
+        "        second_purchase,\r\n",
+        "        seven_day_deadline\r\n",
+        "    FROM purchases_with_deadline\r\n",
+        "    WHERE seven_day_deadline <= observation_end\r\n",
+        ")\r\n",
+        "SELECT\r\n",
+        "    ec.customerID,\r\n",
+        "    ec.first_purchase,\r\n",
+        "    ec.second_purchase,\r\n",
+        "    ec.seven_day_deadline,\r\n",
+        "    CASE\r\n",
+        "        WHEN ec.second_purchase IS NULL THEN 'No second purchase recorded'\r\n",
+        "        ELSE 'Second purchase after the 7-day deadline'\r\n",
+        "    END AS reason\r\n",
+        "FROM eligible_customers ec\r\n",
+        "WHERE\r\n",
+        "    ec.second_purchase IS NULL\r\n",
+        "    OR ec.second_purchase > ec.seven_day_deadline\r\n",
+        "ORDER BY ec.customerID;\r\n"
+      ]
+    },
+    {
+      "name": "ee7026d7",
+      "displayName": "Customer Purchase Timeline and Eligibility Dataset",
+      "queryLines": [
+        "WITH \r\n",
+        "ordered_transactions AS (\r\n",
+        "  SELECT\r\n",
+        "    customerID,\r\n",
+        "    transactionID,\r\n",
+        "    dateTime,\r\n",
+        "    ROW_NUMBER() OVER (\r\n",
+        "      PARTITION BY customerID ORDER BY dateTime ASC, transactionID ASC\r\n",
+        "    ) AS purchase_number\r\n",
+        "  FROM samples.bakehouse.sales_transactions\r\n",
+        "  WHERE customerID IS NOT NULL\r\n",
+        "    AND dateTime IS NOT NULL\r\n",
+        "    AND transactionID IS NOT NULL\r\n",
+        "),\r\n",
+        "customer_purchases AS (\r\n",
+        "  SELECT\r\n",
+        "    customerID,\r\n",
+        "    MAX(CASE WHEN purchase_number = 1 THEN dateTime END) AS first_purchase,\r\n",
+        "    MAX(CASE WHEN purchase_number = 2 THEN dateTime END) AS second_purchase\r\n",
+        "  FROM ordered_transactions\r\n",
+        "  GROUP BY customerID\r\n",
+        "),\r\n",
+        "observation_end AS (\r\n",
+        "  SELECT MAX(dateTime) AS max_datetime FROM samples.bakehouse.sales_transactions\r\n",
+        "),\r\n",
+        "eligible_customers AS (\r\n",
+        "  SELECT\r\n",
+        "    cp.customerID,\r\n",
+        "    cp.first_purchase,\r\n",
+        "    cp.second_purchase,\r\n",
+        "    oe.max_datetime\r\n",
+        "  FROM customer_purchases cp\r\n",
+        "  CROSS JOIN observation_end oe\r\n",
+        "  WHERE cp.first_purchase <= oe.max_datetime - INTERVAL 7 DAYS\r\n",
+        ")\r\n",
+        "SELECT\r\n",
+        "  COUNT(*) AS eligible_customers,\r\n",
+        "  SUM(CASE WHEN second_purchase IS NOT NULL AND second_purchase <= first_purchase + INTERVAL 7 DAYS THEN 1 ELSE 0 END) AS repeat_customers_within_7_days,\r\n",
+        "  CASE WHEN COUNT(*) = 0 THEN NULL \r\n",
+        "       ELSE ROUND(100.0 * SUM(CASE WHEN second_purchase IS NOT NULL AND second_purchase <= first_purchase + INTERVAL 7 DAYS THEN 1 ELSE 0 END) / COUNT(*), 2)\r\n",
+        "  END AS repeat_rate_pct\r\n",
+        "FROM eligible_customers;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "a19b21b1",
+      "displayName": "Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "7-day-repeat-purchase-rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ee7026d7",
+                  "fields": [
+                    {
+                      "name": "sum(repeat_rate_pct)",
+                      "expression": "SUM(`repeat_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showDescription": false,
+                "showTitle": true,
+                "title": {
+                  "value": "7-Day Repeat Purchase Rate (%)",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(repeat_rate_pct)",
+                  "style": {
+                    "foreground": "#06315C"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "eligible-customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ee7026d7",
+                  "fields": [
+                    {
+                      "name": "sum(eligible_customers)",
+                      "expression": "SUM(`eligible_customers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Eligible Customers",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(eligible_customers)",
+                  "style": {
+                    "foreground": "#06315C",
+                    "rules": [
+                      {
+                        "condition": {
+                          "operator": ">="
+                        },
+                        "foreground": "#00A972"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "customers-repurchased-7-days",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ee7026d7",
+                  "fields": [
+                    {
+                      "name": "sum(repeat_customers_within_7_days)",
+                      "expression": "SUM(`repeat_customers_within_7_days`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Repurchased Within 7 Days",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(repeat_customers_within_7_days)",
+                  "style": {
+                    "foreground": "#06315C"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#17556A",
+        "dark": "#1A242C"
+      },
+      "widgetBackgroundColor": {
+        "light": "#E8A7CA",
+        "dark": "#12181D"
+      },
+      "widgetBorderColor": {
+        "light": "#CC90C2",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#E8ECF0",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#9877C1",
+        "dark": "#9877C1"
+      },
+      "visualizationColors": [
+        "#0B4B60",
+        "#1A6892",
+        "#4D8CC0",
+        "#9580CE",
+        "#CC90C2",
+        "#EAB0D0",
+        "#F8DAE8"
+      ],
+      "widgetHeaderAlignment": "CENTER",
+      "fontFamily": "Space Grotesk",
+      "widgetPadding": 8,
+      "widgetMargin": 16,
+      "widgetCornerRadius": 12,
+      "widgetShadow": 65,
+      "continuousGradient": {
+        "lightMode": {
+          "fromCategoricalIndex": 0
+        },
+        "darkMode": {
+          "fromCategoricalIndex": 0
+        }
+      },
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Space Grotesk",
+          "fontColor": {
+            "light": "#E8ECF0",
+            "dark": "#E8ECF0"
+          },
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        "widgetTitle": {
+          "fontColor": {
+            "light": "#F5F7F8"
+          },
+          "fontSize": 16,
+          "fontWeight": 600,
+          "fontStyle": "FONT_STYLE_ITALIC"
+        },
+        "widgetDescription": {
+          "fontSize": 14,
+          "fontWeight": 400
+        },
+        "fieldTitle": {
+          "textCase": "TEXT_CASE_UPPERCASE",
+          "fontColor": {
+            "light": "#D1D4D8",
+            "dark": "#D1D4D8"
+          },
+          "fontSize": 13,
+          "fontWeight": 400
+        },
+        "fieldValue": {
+          "fontColor": {
+            "light": "#D1D4D8",
+            "dark": "#D1D4D8"
+          },
+          "fontSize": 13,
+          "fontWeight": 400
+        }
+      },
+      "gridLineColor": {
+        "light": "#383E42",
+        "dark": "#383E42"
+      },
+      "axisLineColor": {
+        "light": "#515960",
+        "dark": "#515960"
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
