@@ -1,0 +1,894 @@
+{
+  "datasets": [
+    {
+      "name": "9d8b9b00",
+      "displayName": "gold_hourly_weather",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.weather_digital_twin.gold_hourly_weather",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "0edf90a4",
+      "displayName": "gold_daily_weather",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.weather_digital_twin.gold_daily_weather",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "43c1ed56",
+      "displayName": "Weather Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "total-weather-observations",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "observation_count",
+                      "expression": "SUM(`observation_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"color: #05627E;\">Total Weather Observations</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 1,
+              "jsonSpec": {
+                "type": "vega-lite",
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"config\": {\n    \"autosize\": {\n      \"type\": \"fit\",\n      \"contains\": \"padding\"\n    },\n    \"view\": {\n      \"stroke\": null\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#DDF4EE\",\n        \"cornerRadius\": 16\n      },\n      \"encoding\": {\n        \"x\": {\"value\": 0},\n        \"x2\": {\"value\": {\"expr\": \"width\"}},\n        \"y\": {\"value\": 0},\n        \"y2\": {\"value\": {\"expr\": \"height\"}}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"font\": \"Segoe UI\",\n        \"fontSize\": 40,\n        \"fontWeight\": 600,\n        \"color\": \"#007F79\"\n      },\n      \"encoding\": {\n        \"x\": {\"value\": {\"expr\": \"width / 2\"}},\n        \"y\": {\"value\": {\"expr\": \"height / 2\"}},\n        \"text\": {\n          \"field\": \"observation_count\",\n          \"type\": \"quantitative\",\n          \"format\": \",.0f\"\n        }\n      }\n    }\n  ]\n}"
+              },
+              "widgetType": "custom-vega-viz",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "observation_count"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "e2f1e414",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "observation_count",
+                      "expression": "COUNT(`observation_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"color: #05627E;\">Hourly Records</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 1,
+              "jsonSpec": {
+                "type": "vega-lite",
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"config\": {\n    \"autosize\": {\n      \"type\": \"fit\",\n      \"contains\": \"padding\"\n    },\n    \"view\": {\n      \"stroke\": null\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#E0F0FA\",\n        \"cornerRadius\": 16\n      },\n      \"encoding\": {\n        \"x\": {\"value\": 0},\n        \"x2\": {\"value\": {\"expr\": \"width\"}},\n        \"y\": {\"value\": 0},\n        \"y2\": {\"value\": {\"expr\": \"height\"}}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"font\": \"Segoe UI\",\n        \"fontSize\": 40,\n        \"fontWeight\": 600,\n        \"color\": \"#157FC5\"\n      },\n      \"encoding\": {\n        \"x\": {\"value\": {\"expr\": \"width / 2\"}},\n        \"y\": {\"value\": {\"expr\": \"height / 2\"}},\n        \"text\": {\n          \"field\": \"observation_count\",\n          \"type\": \"quantitative\",\n          \"format\": \",.0f\"\n        }\n      }\n    }\n  ]\n}"
+              },
+              "widgetType": "custom-vega-viz",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "observation_count"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "031f5bf5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0edf90a4",
+                  "fields": [
+                    {
+                      "name": "observation_count",
+                      "expression": "COUNT(`observation_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"color:#05627E\">Daily Records</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 1,
+              "jsonSpec": {
+                "type": "vega-lite",
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"config\": {\n    \"autosize\": {\n      \"type\": \"fit\",\n      \"contains\": \"padding\"\n    },\n    \"view\": {\n      \"stroke\": null\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#FFF0CD\",\n        \"cornerRadius\": 16\n      },\n      \"encoding\": {\n        \"x\": {\"value\": 0},\n        \"x2\": {\"value\": {\"expr\": \"width\"}},\n        \"y\": {\"value\": 0},\n        \"y2\": {\"value\": {\"expr\": \"height\"}}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"font\": \"Segoe UI\",\n        \"fontSize\": 40,\n        \"fontWeight\": 600,\n        \"color\": \"#A46C00\"\n      },\n      \"encoding\": {\n        \"x\": {\"value\": {\"expr\": \"width / 2\"}},\n        \"y\": {\"value\": {\"expr\": \"height / 2\"}},\n        \"text\": {\n          \"field\": \"observation_count\",\n          \"type\": \"quantitative\",\n          \"format\": \",.0f\"\n        }\n      }\n    }\n  ]\n}"
+              },
+              "widgetType": "custom-vega-viz",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "observation_count"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "34bc4fd7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "observation_count",
+                      "expression": "COUNT(`observation_count`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`anomaly_status` IN ('Potential anomaly')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"text-align:center;display:block\"><span style=\"color:#05627E\">Potential Anomalies</span></span>",
+                  "fields": []
+                }
+              },
+              "version": 1,
+              "jsonSpec": {
+                "type": "vega-lite",
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"config\": {\n    \"autosize\": {\n      \"type\": \"fit\",\n      \"contains\": \"padding\"\n    },\n    \"view\": {\n      \"stroke\": null\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#FCE3E5\",\n        \"cornerRadius\": 16\n      },\n      \"encoding\": {\n        \"x\": {\"value\": 0},\n        \"x2\": {\"value\": {\"expr\": \"width\"}},\n        \"y\": {\"value\": 0},\n        \"y2\": {\"value\": {\"expr\": \"height\"}}\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"font\": \"Segoe UI\",\n        \"fontSize\": 40,\n        \"fontWeight\": 600,\n        \"color\": \"#C33C56\"\n      },\n      \"encoding\": {\n        \"x\": {\"value\": {\"expr\": \"width / 2\"}},\n        \"y\": {\"value\": {\"expr\": \"height / 2\"}},\n        \"text\": {\n          \"field\": \"observation_count\",\n          \"type\": \"quantitative\",\n          \"format\": \",.0f\"\n        }\n      }\n    }\n  ]\n}"
+              },
+              "widgetType": "custom-vega-viz",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "observation_count"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 1,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "hourly-temperature-trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "hour_timestamp",
+                      "expression": "`hour_timestamp`"
+                    },
+                    {
+                      "name": "hourly_avg_temperature",
+                      "expression": "`hourly_avg_temperature`"
+                    },
+                    {
+                      "name": "rolling_24h_avg_temperature",
+                      "expression": "`rolling_24h_avg_temperature`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "headerAlignment": "center",
+                "title": {
+                  "value": "### <span style=\"text-align:center;display:block\">`Hourly Temperature Trend`</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#009C95",
+                  "#7A399E"
+                ],
+                "lineShape": "linear",
+                "size": 0.1
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hour_timestamp",
+                  "axis": {
+                    "labelAngle": 0,
+                    "title": "Date & Time"
+                  },
+                  "format": {
+                    "type": "date-time",
+                    "date": "locale-short-month",
+                    "time": "locale-hour-minute",
+                    "yearDisplay": "numeric",
+                    "hideDate": false
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "hourly_avg_temperature"
+                    },
+                    {
+                      "fieldName": "rolling_24h_avg_temperature"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Temperature (°C)"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": []
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "d43a587f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0edf90a4",
+                  "fields": [
+                    {
+                      "name": "agg_date",
+                      "expression": "`agg_date`"
+                    },
+                    {
+                      "name": "daily_max_temperature",
+                      "expression": "`daily_max_temperature`"
+                    },
+                    {
+                      "name": "daily_avg_temperature",
+                      "expression": "`daily_avg_temperature`"
+                    },
+                    {
+                      "name": "daily_min_temperature",
+                      "expression": "`daily_min_temperature`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "headerAlignment": "center",
+                "title": {
+                  "value": "### <span style=\"text-align:center;display:block\">`Daily Temperature Profile`</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 4
+                  },
+                  "#C0E23B",
+                  "#1298D6"
+                ],
+                "lineShape": "linear",
+                "size": 0.1
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "agg_date",
+                  "axis": {
+                    "labelAngle": 0,
+                    "title": "Date"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "daily_max_temperature"
+                    },
+                    {
+                      "fieldName": "daily_avg_temperature"
+                    },
+                    {
+                      "fieldName": "daily_min_temperature"
+                    }
+                  ],
+                  "axis": {
+                    "title": "Temperature (°C)"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": []
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "e6e965d1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "hour_timestamp",
+                      "expression": "`hour_timestamp`"
+                    },
+                    {
+                      "name": "zscore",
+                      "expression": "`zscore`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "headerAlignment": "center",
+                "title": {
+                  "value": "### <span style=\"font-size: 14px;\">Temperature Anomaly Detection</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "annotations": [
+                {
+                  "type": "horizontal-line",
+                  "encodings": {
+                    "y": {
+                      "dataValue": "3",
+                      "dataType": "DOUBLE"
+                    },
+                    "label": {
+                      "value": "Upper Threshold (+3)"
+                    },
+                    "color": {
+                      "value": {
+                        "themeColorType": "visualizationColors",
+                        "position": 3
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "horizontal-line",
+                  "encodings": {
+                    "y": {
+                      "dataValue": "-3",
+                      "dataType": "DOUBLE"
+                    },
+                    "label": {
+                      "value": "Lower Threshold (-3)"
+                    },
+                    "color": {
+                      "value": {
+                        "themeColorType": "visualizationColors",
+                        "position": 3
+                      }
+                    }
+                  }
+                }
+              ],
+              "mark": {
+                "colors": [
+                  "#D83EBE"
+                ],
+                "lineShape": "linear",
+                "size": 0.1
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hour_timestamp",
+                  "axis": {
+                    "labelAngle": 0,
+                    "title": "Date & Time"
+                  },
+                  "format": {
+                    "type": "date-time",
+                    "date": "locale-short-month",
+                    "time": "locale-hour-minute",
+                    "yearDisplay": "numeric",
+                    "hideDate": false
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "zscore",
+                  "axis": {
+                    "title": "Temperature Z-score"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "anomaly-status-distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "count(observation_count)",
+                      "expression": "COUNT(`observation_count`)"
+                    },
+                    {
+                      "name": "anomaly_status",
+                      "expression": "`anomaly_status`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"font-size: 14px;\">Anomaly Status Distribution</span>",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(observation_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "axis": {
+                    "hideTitle": true
+                  }
+                },
+                "color": {
+                  "fieldName": "anomaly_status",
+                  "legend": {
+                    "hide": false,
+                    "hideTitle": false
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": "Normal",
+                        "color": "#F4A6B8"
+                      },
+                      {
+                        "value": "Not assessed",
+                        "color": "#C8B3E8"
+                      },
+                      {
+                        "value": "Potential anomaly",
+                        "color": "#9DDDD2"
+                      }
+                    ],
+                    "sort": {
+                      "by": "angle-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "daily-data-completeness",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "0edf90a4",
+                  "fields": [
+                    {
+                      "name": "is_incomplete_day",
+                      "expression": "`is_incomplete_day`"
+                    },
+                    {
+                      "name": "agg_date",
+                      "expression": "`agg_date`"
+                    },
+                    {
+                      "name": "daily_completeness_pct",
+                      "expression": "`daily_completeness_pct`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Daily Data Completeness",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "agg_date",
+                  "axis": {
+                    "title": "Date"
+                  },
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "daily_completeness_pct",
+                  "axis": {
+                    "title": "Data Completeness (%)"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "is_incomplete_day",
+                  "legend": {
+                    "hideTitle": true
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "mappings": [
+                      {
+                        "value": false,
+                        "color": "#9DDDD2"
+                      },
+                      {
+                        "value": true,
+                        "color": "#F7924A"
+                      }
+                    ]
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            },
+            "variables": []
+          },
+          "position": {
+            "x": 6,
+            "y": 19,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "select-date-range",
+            "queries": [
+              {
+                "name": "dashboards/01f2050d62f9193e8488f2986f492a88/datasets/01f2050de22815ab813390aaf7db59ea_hour_timestamp",
+                "query": {
+                  "datasetName": "9d8b9b00",
+                  "fields": [
+                    {
+                      "name": "hour_timestamp",
+                      "expression": "`hour_timestamp`"
+                    },
+                    {
+                      "name": "hour_timestamp_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f2050d62f9193e8488f2986f492a88/datasets/01f2050dfcde1adcae951473021d2be3_agg_date",
+                "query": {
+                  "datasetName": "0edf90a4",
+                  "fields": [
+                    {
+                      "name": "agg_date",
+                      "expression": "`agg_date`"
+                    },
+                    {
+                      "name": "agg_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "<span style=\"color: #9E125F;\">Select Date Range</span>",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "hour_timestamp",
+                    "queryName": "dashboards/01f2050d62f9193e8488f2986f492a88/datasets/01f2050de22815ab813390aaf7db59ea_hour_timestamp"
+                  },
+                  {
+                    "fieldName": "agg_date",
+                    "queryName": "dashboards/01f2050d62f9193e8488f2986f492a88/datasets/01f2050dfcde1adcae951473021d2be3_agg_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 0,
+            "width": 10,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "0bb23b25",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "<p>&nbsp;</p>\n",
+                    "\n",
+                    "<span style=\"font-weight:700;color:#963D87;font-size:14px\">About the Data & Methodology</span>\n",
+                    "\n",
+                    "**Data source:** DMI Open Data — Copenhagen Airport (Station 06180).\n",
+                    "\n",
+                    "**Data period:** 27 Nov – 27 Dec 2026 (UTC).\n",
+                    "\n",
+                    "**Data processing:** 10-minute observations aggregated into hourly and daily records.\n",
+                    "\n",
+                    "**Anomaly detection:** Z-score threshold of ±3, based on the previous 24 hours of complete data.\n",
+                    "\n",
+                    "**Note:** This is a historical analytical prototype, not an operational aviation warning system."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 25,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#FAF6ED",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FCFCF8",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#077A9D",
+        "#FFAB00",
+        "#00A972",
+        "#FF3621",
+        "#8BCAE7",
+        "#AB4057",
+        "#99DDB4",
+        "#FCA4A1",
+        "#919191",
+        "#BF7080"
+      ],
+      "widgetHeaderAlignment": "CENTER",
+      "widgetMargin": 8,
+      "widgetCornerRadius": 16,
+      "fontSettings": {
+        "widgetTitle": {
+          "fontColor": {
+            "light": "#045C77"
+          }
+        }
+      }
+    },
+    "applyModeEnabled": false
+  }
+}
