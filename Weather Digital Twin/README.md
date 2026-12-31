@@ -18,6 +18,7 @@
 ![DMI](https://img.shields.io/badge/DMI-Open%20Data-005B96?style=for-the-badge)
 
 ![Status](https://img.shields.io/badge/Project%20Status-In%20Development-orange?style=flat-square)
+![Dashboard](https://img.shields.io/badge/Dashboard-Published-brightgreen?style=flat-square)
 
 </div>
 
@@ -56,8 +57,8 @@ The planned Digital Twin will incorporate multiple atmospheric parameters.
 
 | Parameter | Unit | Status |
 |---|---|---|
-| 🌡️ Air temperature | °C | 🟢 Bronze and Silver processing completed |
-| 💨 Wind speed | m/s | Planned |
+| 🌡️ Air temperature | °C | 🟢 Bronze, Silver, Gold and dashboard completed |
+| 🌬️ Wind speed | m/s | Planned |
 | 🧭 Wind direction | Degrees | Planned |
 | 💧 Relative humidity | % | Planned |
 | 🌫️ Atmospheric pressure | hPa | Planned |
@@ -161,6 +162,25 @@ Completed activities:
 
 ---
 
+## 📊 Interactive Weather Dashboard
+
+![Status](https://img.shields.io/badge/Status-Published-brightgreen)
+
+The dashboard uses Databricks AI/BI and Gold Delta tables to visualize historical weather data.
+
+### Dashboard Features
+
+- Four summary metric cards.
+- Hourly and daily temperature trends.
+- Temperature anomaly detection using Z-scores.
+- Anomaly status distribution.
+- Daily data completeness.
+- Interactive date range filtering.
+
+📂 [View Dashboard PDF and JSON files](./dashboard/)
+
+---
+
 ## 🧠 Digital Twin Capabilities
 
 The planned Weather Digital Twin will integrate four main capabilities.
@@ -188,7 +208,7 @@ These capabilities will transform meteorological observations into a dynamic dig
 | Delta Lake | Reliable data storage and MERGE operations |
 | DMI API | Meteorological observations |
 | Machine Learning | Planned predictive modelling |
-| Databricks Dashboards | Planned visualization |
+| Databricks AI/BI Dashboards | Interactive visualization and historical weather monitoring |
 | GitHub | Version control and documentation |
 
 ---
@@ -209,7 +229,9 @@ Weather Digital Twin/
 ├── 04_Predictive_Modelling.ipynb   ⚪ Planned
 ├── 05_Digital_Twin.ipynb           ⚪ Planned
 │
-└── dashboards/                     ⚪ Planned
+└── dashboard/                      🟢 Completed
+    ├── Copenhagen-Airport-Weather-Dashboard.pdf
+    └── Copenhagen-Airport-Weather.lvdash.json
 
 ```
 
@@ -229,7 +251,8 @@ Weather Digital Twin/
 | 07 | Gold analytical layer | 🟢 Completed |
 | 08 | Predictive weather modelling | ⚪ Planned |
 | 09 | Digital Twin development | ⚪ Planned |
-| 10 | Visualization and simulation | ⚪ Planned |
+| 10 | Interactive weather dashboard | 🟢 Completed |
+| 11 | Weather scenario simulation | ⚪ Planned |
 
 ---
 
