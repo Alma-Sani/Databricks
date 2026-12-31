@@ -48,71 +48,7 @@ Rather than focusing only on historical weather analysis, this project explores 
 
 ## 🏗️ Digital Twin Architecture
 
-```mermaid
-flowchart TD
-    A["🌍 Physical Environment<br/>Copenhagen Airport"]
-    B["📡 DMI Open Data API"]
-    C["⚙️ Databricks Data Ingestion"]
-    D["🥉 Bronze Layer<br/>Raw Observations"]
-    E["🥈 Silver Layer<br/>Validated & Cleaned Data"]
-    F["🥇 Gold Layer<br/>Weather Metrics"]
-    G["🧠 Predictive Modelling<br/>& Simulation"]
-    H["🌦️ WEATHER DIGITAL TWIN"]
-    I["📊 Monitoring & Visualization"]
-    J["✈️ Decision Support"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    F --> H
-    G --> H
-    H --> I
-    H --> J
-
-    classDef physical fill:#1565C0,color:#fff,stroke:#0D47A1
-    classDef api fill:#00897B,color:#fff,stroke:#00695C
-    classDef bronze fill:#CD7F32,color:#fff,stroke:#8B4513
-    classDef silver fill:#B0BEC5,color:#222,stroke:#78909C
-    classDef gold fill:#FFD700,color:#222,stroke:#DAA520
-    classDef model fill:#7B1FA2,color:#fff,stroke:#4A148C
-    classDef twin fill:#006064,color:#fff,stroke:#00BCD4,stroke-width:4px
-    classDef output fill:#2E7D32,color:#fff,stroke:#1B5E20
-
-    class A physical
-    class B,C api
-    class D bronze
-    class E silver
-    class F gold
-    class G model
-    class H twin
-    class I,J output
-```
-
-> This diagram represents the target architecture. The project is currently in the initial data ingestion and storage phase.
-
----
-
-## 📡 Data Source
-
-The project uses real meteorological observations provided by the **Danish Meteorological Institute (DMI)**.
-
-| Attribute | Description |
-|---|---|
-| Data provider | Danish Meteorological Institute |
-| Data source | DMI Open Data API |
-| Location | Copenhagen Airport, Kastrup |
-| Country | Denmark 🇩🇰 |
-| Station ID | 06180 |
-| Data format | GeoJSON |
-| Initial parameter | Air temperature |
-| Initial sample | 10 observations |
-
-🔗 [DMI Open Data](https://opendata.dmi.dk/)
-
----
+![Weather Digital Twin Architecture](./weather-digital-twin-architecture.svg)
 
 ## 🌡️ Meteorological Parameters
 
@@ -120,7 +56,7 @@ The planned Digital Twin will incorporate multiple atmospheric parameters.
 
 | Parameter | Unit | Status |
 |---|---|---|
-| 🌡️ Air temperature | °C | Initial ingestion completed |
+| 🌡️ Air temperature | °C | 🟢 Bronze and Silver processing completed |
 | 💨 Wind speed | m/s | Planned |
 | 🧭 Wind direction | Degrees | Planned |
 | 💧 Relative humidity | % | Planned |
@@ -137,25 +73,59 @@ The project uses a three-layer data architecture to support the Weather Digital 
 ### 🥉 Bronze — Raw Data
 
 ![Bronze](https://img.shields.io/badge/Bronze-Raw%20Data-CD7F32?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-success)
 
-- Collect meteorological observations from the DMI API.
-- Extract observations from GeoJSON responses.
-- Preserve source observation values and metadata.
-- Record ingestion timestamps.
-- Store observations in a managed Delta table.
-- Prevent repeated insertion of existing observation IDs.
+Completed activities:
+
+- Connected to the DMI Open Data API.
+- Collected meteorological observations.
+- Extracted observations from GeoJSON responses.
+- Preserved source observation values and metadata.
+- Recorded ingestion timestamps.
+- Created a managed Bronze Delta table.
+- Implemented Delta MERGE operations.
+- Prevented repeated insertion of existing observation IDs.
+- Tested idempotent execution.
+
+#### 📊 Data Quality Results
+
+| Validation metric | Result |
+|---|---:|
+| API response | HTTP 200 |
+| Initial test records | 10 |
+| Storage format | Delta |
+| Ingestion timestamp | Recorded |
+| Initial re-execution test | Passed |
+
+
 
 ### 🥈 Silver — Processed Data
 
 ![Silver](https://img.shields.io/badge/Silver-Processed%20Data-C0C0C0?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-success)
 
-Planned activities:
+Completed activities:
 
-- Data cleaning and validation.
-- Timestamp conversion.
-- Missing-value analysis.
-- Meteorological quality checks.
+- Processed 4,320 meteorological observations.
+- Applied data transformation and validation.
+- Created a managed Silver Delta table.
+- Implemented Delta MERGE operations.
+- Validated source and target record counts.
+- Verified zero null observation IDs.
+- Verified zero duplicate observation IDs.
+- Tested idempotent execution.
 - Standardization of weather parameters.
+  
+#### 📊 Data Quality Results
+
+| Validation metric | Result |
+|---|---:|
+| Source records | 4,320 |
+| Silver records | 4,320 |
+| Null observation IDs | 0 |
+| Duplicate observation IDs | 0 |
+| Storage format | Delta |
+| Re-execution test | Passed |
 
 ### 🥇 Gold — Analytical Data
 
@@ -195,7 +165,7 @@ These capabilities will transform meteorological observations into a dynamic dig
 | Pandas | Initial data structuring |
 | PySpark | Scalable data processing |
 | Spark SQL | Data management and transformation |
-| Delta Lake | Persistent data storage |
+| Delta Lake | Reliable data storage and MERGE operations |
 | DMI API | Meteorological observations |
 | Machine Learning | Planned predictive modelling |
 | Databricks Dashboards | Planned visualization |
@@ -211,13 +181,16 @@ The following structure will expand as the project develops.
 Weather Digital Twin/
 │
 ├── README.md
-├── 01_Data_Collection.ipynb
-├── 02_Data_Processing.ipynb       (Planned)
-├── 03_Weather_Analytics.ipynb      (Planned)
-├── 04_Predictive_Modelling.ipynb   (Planned)
-├── 05_Digital_Twin.ipynb           (Planned)
-└── dashboards/                    (Planned)
+│
+├── 01_Data_Collection.ipynb       🟢 Completed
+├── 02_Data_Transformation.ipynb   🟢 Completed
+├── 03_Data_Analytics.ipynb        ⚪ Planned
+├── 04_Predictive_Modelling.ipynb  ⚪ Planned
+├── 05_Digital_Twin.ipynb          ⚪ Planned
+│
+└── dashboards/                    ⚪ Planned
 ```
+
 
 ---
 
@@ -228,9 +201,9 @@ Weather Digital Twin/
 | 01 | DMI API connection | 🟢 Completed |
 | 02 | Initial weather data collection | 🟢 Completed |
 | 03 | Initial Bronze Delta table | 🟢 Completed |
-| 04 | Extended meteorological data collection | 🟡 Planned |
+| 04 | Extended temperature data collection | 🟢 Completed |
 | 05 | Automated data ingestion | ⚪ Planned |
-| 06 | Silver data processing | ⚪ Planned |
+| 06 | Initial Silver data processing | 🟢 Completed |
 | 07 | Gold analytical layer | ⚪ Planned |
 | 08 | Predictive weather modelling | ⚪ Planned |
 | 09 | Digital Twin development | ⚪ Planned |
