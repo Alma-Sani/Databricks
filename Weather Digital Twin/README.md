@@ -130,14 +130,34 @@ Completed activities:
 ### 🥇 Gold — Analytical Data
 
 ![Gold](https://img.shields.io/badge/Gold-Analytical%20Data-FFD700?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
-Planned activities:
+Completed activities:
 
-- Weather metrics and indicators.
-- Historical trend analysis.
-- Atmospheric condition monitoring.
-- Data preparation for predictive models.
-- Digital Twin dashboard integration.
+- Calculated hourly and daily weather metrics.
+- Analysed temperature dynamics.
+- Calculated rolling 24-hour statistics.
+- Detected potential temperature anomalies using Z-scores.
+- Created two managed Gold Delta tables.
+- Implemented Delta MERGE operations.
+- Validated record counts and unique keys.
+- Tested idempotent execution.
+
+#### 📊 Data Quality Results
+
+| Validation metric | Result |
+|---|---:|
+| Source observations | 4,320 |
+| Gold hourly records | 721 |
+| Gold daily records | 31 |
+| Valid 24-hour rolling windows | 696 |
+| Normal hours | 673 |
+| Potential anomalies | 22 |
+| Hours not assessed | 26 |
+| Duplicate keys | 0 |
+| Null keys | 0 |
+| Storage format | Delta |
+| Re-execution test | Passed |
 
 ---
 
@@ -181,14 +201,16 @@ The following structure will expand as the project develops.
 Weather Digital Twin/
 │
 ├── README.md
+├── weather-digital-twin-architecture.svg
 │
-├── 01_Data_Collection.ipynb       🟢 Completed
-├── 02_Data_Transformation.ipynb   🟢 Completed
-├── 03_Data_Analytics.ipynb        ⚪ Planned
-├── 04_Predictive_Modelling.ipynb  ⚪ Planned
-├── 05_Digital_Twin.ipynb          ⚪ Planned
+├── 01_Data_Collection.ipynb        🟢 Completed
+├── 02_Data_Transformation.ipynb    🟢 Completed
+├── 03_Weather_Analytics.ipynb      🟢 Completed
+├── 04_Predictive_Modelling.ipynb   ⚪ Planned
+├── 05_Digital_Twin.ipynb           ⚪ Planned
 │
-└── dashboards/                    ⚪ Planned
+└── dashboards/                     ⚪ Planned
+
 ```
 
 
@@ -204,7 +226,7 @@ Weather Digital Twin/
 | 04 | Extended temperature data collection | 🟢 Completed |
 | 05 | Automated data ingestion | ⚪ Planned |
 | 06 | Initial Silver data processing | 🟢 Completed |
-| 07 | Gold analytical layer | ⚪ Planned |
+| 07 | Gold analytical layer | 🟢 Completed |
 | 08 | Predictive weather modelling | ⚪ Planned |
 | 09 | Digital Twin development | ⚪ Planned |
 | 10 | Visualization and simulation | ⚪ Planned |
